@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 - 2026-08-27
+
+- Accepts `rmcommunication-ts` 0.3.x beside 0.2.x. The peer range was `^0.2.2`, which on a 0.x version
+  stops at 0.3.0, so a consumer that moved to the library's 0.3.0 could not resolve this package at all.
+  Nothing here needed the new release: the six functions used from the library are unchanged, so the
+  range is widened rather than moved.
+
 ## 0.1.1 - 2026-08-21
 
 - Counts documents and folders the way every read query sees the index. The trash is stored but never
