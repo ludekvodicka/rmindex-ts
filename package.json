@@ -45,17 +45,16 @@
   "engines": {
     "node": ">=22"
   },
-  "overrides": {
-    "esbuild": "0.28.2"
-  },
+  "packageManager": "pnpm@12.8.1",
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json && node scripts/create-cjs-declarations.mjs",
+    "lint": "oxlint --type-aware",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:package": "npm run build && node tests/package/esm.mjs && node tests/package/cjs.cjs && tsc -p tsconfig.package.json && publint",
-    "check": "npm run typecheck && npm run test && npm run test:package",
-    "prepublishOnly": "node scripts/check-release-dependencies.mjs && npm run check"
+    "test:package": "pnpm run build && node tests/package/esm.mjs && node tests/package/cjs.cjs && tsc -p tsconfig.package.json && publint",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run test:package",
+    "prepublishOnly": "node scripts/check-release-dependencies.mjs && pnpm run check"
   },
   "dependencies": {
     "better-sqlite3": "13.0.3"
@@ -66,6 +65,8 @@
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^20.19.43",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2008",
     "publint": "^0.3.23",
     "rmcommunication-ts": ">=0.2.2 <0.4.0",
     "rmscene-ts": "^0.1.0",
