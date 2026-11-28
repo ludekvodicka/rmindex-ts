@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 - 2026-11-28
+
+- Migrates build, release verification, and CI workflows from npm to `pnpm@12.8.1` and adds type-aware `oxlint` checks.
+
 ## 0.1.2 - 2026-08-27
 
 - Accepts `rmcommunication-ts` 0.3.x beside 0.2.x. The peer range was `^0.2.2`, which on a 0.x version
